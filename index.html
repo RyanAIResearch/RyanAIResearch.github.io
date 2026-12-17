@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=20261115g">
+<link rel="stylesheet" href="assets/style.css?v=20261217">
 <meta property="og:title" content="Yide Ran (冉宜德) | AI Infrastructure &amp; Post-Training">
 <meta property="og:description" content="Yide Ran (冉宜德) is a Ph.D. student at Stevens Institute of Technology researching GPU kernels, MoE inference, distributed serving, and PEFT training.">
 <meta property="og:type" content="profile">
@@ -117,11 +117,12 @@
     <div>
       <article class="project">
         <div class="project-main">
-          <p class="kicker">Project lead · with Lambda and OpenFold · 2026</p>
+          <p class="kicker">Project lead · with Lambda and OpenFold · ICLR 2027</p>
           <h3>TurboPairFormer</h3>
           <p class="lead">Hopper GPU kernels for Triangle Attention and the Triangle Multiplicative Update, now used to train OpenFold3's next-generation protein folding model.</p>
           <div class="plinks">
             <a class="u arrow" href="https://arxiv.org/abs/2610.05854">Paper</a>
+            <a class="u arrow" href="https://openreview.net/forum?id=89Z6g2wHEY">OpenReview</a>
             <a class="u arrow" href="https://github.com/RyanAIResearch/openfold3_triangle_kernel">Code</a>
             <a class="u arrow" href="https://pypi.org/project/turbopairformer/">PyPI</a>
             <a class="u arrow" href="https://lambda.com/blog/faster-more-stable-protein-folding-training">Lambda blog</a>
@@ -158,7 +159,7 @@
             <summary>Profiling, benchmarks &amp; BLAZE</summary>
             <div class="detail-body">
               <p>I designed benchmark suites across tensor- and expert-parallel layouts and routing strategies (the real router vs. round-robin) to measure how much expert load imbalance costs on Blackwell.</p>
-              <p>Profiling with Nsight Systems and Nsight Compute split each MoE layer into four stages and showed that imbalance across experts dominated inference time. That finding later led to BLAZE.</p>
+              <p>Profiling with Nsight Systems and Nsight Compute split each MoE layer into four stages and showed that imbalance across experts dominated inference time. That finding later led to <a href="https://openreview.net/forum?id=ylZr4sGnoq">BLAZE</a> (ICLR 2027).</p>
               <p class="note">I also wrote internal reports and a public technical blog on backend selection, expert-parallel layouts, and routing behavior across Random, ShareGPT, GSM8K and OpenMath.</p>
             </div>
           </details>
@@ -172,6 +173,10 @@
     <div>
       <ol class="news">
         <li>
+          <time class="date" datetime="2026-12">Dec 2026</time>
+          <p>Three papers accepted to ICLR 2027: <a href="https://openreview.net/forum?id=89Z6g2wHEY">TurboPairFormer</a>, <a href="https://openreview.net/forum?id=ylZr4sGnoq">BLAZE</a> for load-aware MoE expert routing, and <a href="https://openreview.net/forum?id=e49RXNVfRz">compressed adaptation of diffusion transformers</a>.</p>
+        </li>
+        <li>
           <time class="date" datetime="2026-11-13">Nov 2026</time>
           <p>Lambda published a blog post on TurboPairFormer: <a href="https://lambda.com/blog/faster-more-stable-protein-folding-training">faster, more stable, more accurate OpenFold3 fine-tuning</a>.</p>
         </li>
@@ -183,14 +188,14 @@
           <time class="date" datetime="2026">2026</time>
           <p>First-author paper on scalable LLM data attribution and valuation accepted to NeurIPS 2026 as a poster.</p>
         </li>
-        <li>
-          <time class="date" datetime="2026">2026</time>
-          <p>BLAZE accepted to the MLSys 2026 Young Professionals Symposium.</p>
-        </li>
       </ol>
       <details class="news-archive">
         <summary>More news</summary>
         <ol class="news">
+          <li>
+            <time class="date" datetime="2026">2026</time>
+            <p>BLAZE accepted to the MLSys 2026 Young Professionals Symposium.</p>
+          </li>
           <li>
             <time class="date" datetime="2026">2026</time>
             <p>Two papers at ICLR 2026: one on non-IID drift in zeroth-order federated LLM fine-tuning, and one on randomized antipodal search for LLM unlearning.</p>
@@ -207,6 +212,27 @@
   <section class="row" id="publications" aria-labelledby="h-pubs">
     <h2 id="h-pubs">Publications</h2>
     <div>
+      <h3 class="pub-year" id="pubs-2027">2027</h3>
+      <ol class="pubs" aria-labelledby="pubs-2027">
+        <li>
+          <span class="venue-logo"><img src="assets/logos/iclr.svg" alt="ICLR" loading="lazy"></span>
+          <span class="ptitle">TurboPairFormer: Fast and Stable Protein Folding Model Training with an Optimized Triangle Attention Kernel</span>
+          <span class="authors"><strong>Yide Ran</strong>, Chelsea Lowman, Jan Domański, David Hartmann, Jenke Scheen, Jennifer Wei, Chuan Li, Jianwen Xie, Zhaozhuo Xu</span>
+          <span class="venue"><span class="v">ICLR 2027</span><a class="u arrow" href="https://arxiv.org/abs/2610.05854">Paper</a><a class="u arrow" href="https://openreview.net/forum?id=89Z6g2wHEY">OpenReview</a><a class="u arrow" href="https://pypi.org/project/turbopairformer/">PyPI</a><a class="u arrow" href="https://github.com/RyanAIResearch/openfold3_triangle_kernel">Code</a></span>
+        </li>
+        <li>
+          <span class="venue-logo"><img src="assets/logos/iclr.svg" alt="ICLR" loading="lazy"></span>
+          <span class="ptitle">BLAZE: Bias-Driven Load-Aware Zero-Overhead Expert Routing for MoE LLM Inference</span>
+          <span class="authors"><strong>Yide Ran</strong>, David Matusz, Caia Costello, Chelsea Lowman, Zirui Liu, Jianwen Xie, Chuan Li, Zhaozhuo Xu</span>
+          <span class="venue"><span class="v">ICLR 2027 · earlier version at the MLSys 2026 Young Professionals Symposium</span><a class="u arrow" href="https://openreview.net/forum?id=ylZr4sGnoq">OpenReview</a></span>
+        </li>
+        <li>
+          <span class="venue-logo"><img src="assets/logos/iclr.svg" alt="ICLR" loading="lazy"></span>
+          <span class="ptitle">Compressed Adaptation of Diffusion Transformers via Globally-Sensitive Sketch</span>
+          <span class="authors">Zeyu Yang, <strong>Yide Ran</strong>, Tianyi Zhang, Hoang Anh Duy Le, Sahil Joshi, Zhaozhuo Xu, Anshumali Shrivastava</span>
+          <span class="venue"><span class="v">ICLR 2027</span><a class="u arrow" href="https://openreview.net/forum?id=e49RXNVfRz">OpenReview</a></span>
+        </li>
+      </ol>
       <h3 class="pub-year" id="pubs-2026">2026</h3>
       <ol class="pubs" aria-labelledby="pubs-2026">
         <li>
@@ -214,18 +240,6 @@
           <span class="ptitle">Sketching the Readout of Large Language Models for Scalable Data Attribution and Valuation</span>
           <span class="authors"><strong>Yide Ran</strong>, Jianwen Xie, Minghui Wang, Wenjin Zheng, Denghui Zhang, Chuan Li, Zhaozhuo Xu</span>
           <span class="venue"><span class="v">NeurIPS 2026 · poster</span><a class="u arrow" href="https://github.com/RyanAIResearch/RISE">Code</a></span>
-        </li>
-        <li>
-          <span class="venue-logo"><img src="assets/logos/arxiv.svg" alt="arXiv" loading="lazy"></span>
-          <span class="ptitle">TurboPairFormer: Fast and Stable Protein Folding Model Training with an Optimized Triangle Attention Kernel</span>
-          <span class="authors"><strong>Yide Ran</strong>, Chelsea Lowman, Jan Domański, David Hartmann, Jenke Scheen, Jennifer Wei, Chuan Li, Jianwen Xie, Zhaozhuo Xu</span>
-          <span class="venue"><span class="v review">arXiv:2610.05854 · submitted to ICLR 2027</span><a class="u arrow" href="https://arxiv.org/abs/2610.05854">Paper</a><a class="u arrow" href="https://pypi.org/project/turbopairformer/">PyPI</a><a class="u arrow" href="https://github.com/RyanAIResearch/openfold3_triangle_kernel">Code</a></span>
-        </li>
-        <li>
-          <span class="venue-logo"><img src="assets/logos/mlsys.svg" alt="MLSys" loading="lazy"></span>
-          <span class="ptitle">BLAZE: Bias-Driven Load-Aware Zero-Overhead Expert Routing for MoE Inference</span>
-          <span class="authors"><strong>Yide Ran</strong>, DJ Matusz, Jianwen Xie, Chuan Li, Zhaozhuo Xu</span>
-          <span class="venue"><span class="v">MLSys 2026 Young Professionals Symposium</span></span>
         </li>
         <li>
           <span class="venue-logo"><img src="assets/logos/iclr.svg" alt="ICLR" loading="lazy"></span>
@@ -295,7 +309,7 @@
       <li>
         <span class="date">Sep – Dec 2025</span>
         <img class="logo" src="assets/logos/lambda.png" alt="Lambda logo" width="48" height="48" loading="lazy">
-        <p><span class="org">Lambda</span><span class="what">Machine Learning Research Intern</span><span class="desc">MoE inference stacks and benchmarking on H100 and B200 for GPT-OSS-120B, DeepSeek V3/R1 and Qwen3-235B-A22B. The profiling work led to BLAZE.</span></p>
+        <p><span class="org">Lambda</span><span class="what">Machine Learning Research Intern</span><span class="desc">MoE inference stacks and benchmarking on H100 and B200 for GPT-OSS-120B, DeepSeek V3/R1 and Qwen3-235B-A22B. The profiling work led to BLAZE (ICLR 2027).</span></p>
       </li>
       <li>
         <span class="date">May 2022 – Aug 2024</span>

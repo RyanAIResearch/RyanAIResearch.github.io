@@ -3,7 +3,7 @@
   --bg: #faf9f6;
   --ink: #171613;
   --ink-2: #4a4842;
-  --muted: #837f75;
+  --muted: #736f66;
   --line: #e7e4dc;
   --line-strong: #c9c5ba;
   --accent: #1f3fd1;
@@ -70,7 +70,7 @@ h3 { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: 2.2
 .blog-card { display: block; max-width: 600px; margin-top: 4px; border-radius: 6px; overflow: hidden; outline: 1px solid rgba(23, 22, 19, .08); outline-offset: -1px; transition: opacity .15s; }
 .blog-card img { display: block; width: 100%; height: auto; }
 .blog-card:hover { opacity: .9; }
-.partners { display: block; width: 100%; max-width: 600px; height: auto; margin-top: 6px; mix-blend-mode: multiply; }
+.partners { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 4px; mix-blend-mode: multiply; }
 .metrics { grid-column: 2; display: grid; align-content: start; }
 .figs { display: grid; margin: 0; }
 .figs div { padding: 12px 0 14px; border-top: 1px solid var(--line); }
@@ -127,8 +127,8 @@ ol.pubs li > :not(.venue-logo) { grid-column: 2; }
 /* About: faded photo of Tracy McGrady with the Orlando Magic, right of the text.
    Source: m.hupu.com/bbs/53460490.html (edit by Hupu user a好吃的花卷; original photographer unknown). File kept unaltered; only its upper half shows. */
 #about { position: relative; isolation: isolate; }
-#about .prose { max-width: 58ch; }
-#about::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: min(40%, 460px); pointer-events: none;
+#about .prose { max-width: 50ch; }
+#about::after { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; right: 0; width: clamp(0px, calc(100% - 680px), 420px); pointer-events: none;
   background: url("tracy-mcgrady-magic.jpg") 50% 4% / cover no-repeat; opacity: .5;
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%), linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
   -webkit-mask-composite: source-in;
@@ -167,10 +167,13 @@ footer a { min-height: 32px; }
   .project { grid-template-columns: minmax(0, 1fr) 170px; column-gap: 40px; }
   .statement { white-space: normal; }
   ol.entries li { grid-template-columns: 120px 44px minmax(0, 1fr); }
+  #about .prose { max-width: 44ch; }
+  #about::after { width: clamp(0px, calc(100% - 600px), 420px); }
 }
+@media (min-width: 761px) and (max-width: 880px) { #about::after { display: none; } }
 @media (max-width: 760px) {
   #about .prose { max-width: none; }
-  #about::after { width: 72%; opacity: .2; }
+  #about::after { width: 72%; opacity: .13; }
   html { scroll-padding-top: 76px; }
   .wrap { padding-inline: max(24px, env(safe-area-inset-left)) max(24px, env(safe-area-inset-right)); }
   .nav { height: 60px; }
